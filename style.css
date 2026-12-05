@@ -1,0 +1,190 @@
+:root {
+  --red: #e62429;
+  --dark-red: #a3141a;
+  --blue: #1b3a8c;
+  --navy: #0b1840;
+  --ink: #111;
+  --paper: #fffdf3;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  color: var(--ink);
+  /* blue city-night look with comic halftone dots */
+  background:
+    radial-gradient(rgba(255,255,255,.12) 2px, transparent 2.5px) 0 0 / 18px 18px,
+    linear-gradient(160deg, var(--navy) 0%, var(--blue) 55%, var(--red) 130%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+/* ---------- Corner webs ---------- */
+.web {
+  position: fixed; width: 220px; height: 220px;
+  pointer-events: none; z-index: 0; opacity: .55;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='white' stroke-width='1.5'%3E%3Cpath d='M0 0H200M0 0L190 70M0 0L150 150M0 0L70 190M0 0V200'/%3E%3Cpath d='M50 0Q30 30 0 50M100 0Q60 60 0 100M150 0Q90 90 0 150M195 0Q120 120 0 195'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+.tl { top: 0; left: 0; }
+.tr { top: 0; right: 0; transform: scaleX(-1); }
+.bl { bottom: 0; left: 0; transform: scaleY(-1); }
+.br { bottom: 0; right: 0; transform: scale(-1, -1); }
+
+/* ---------- Falling spiders & hearts ---------- */
+.falling { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+.falling span { position: absolute; top: -10%; font-size: 1.6rem; animation: fall linear infinite; }
+.falling span:nth-child(1)  { left: 5%;  animation-duration: 11s; animation-delay: 0s; }
+.falling span:nth-child(2)  { left: 15%; animation-duration: 14s; animation-delay: 3s; font-size: 2rem; }
+.falling span:nth-child(3)  { left: 25%; animation-duration: 10s; animation-delay: 6s; }
+.falling span:nth-child(4)  { left: 35%; animation-duration: 13s; animation-delay: 1s; }
+.falling span:nth-child(5)  { left: 45%; animation-duration: 12s; animation-delay: 8s; font-size: 2.2rem; }
+.falling span:nth-child(6)  { left: 55%; animation-duration: 15s; animation-delay: 2s; }
+.falling span:nth-child(7)  { left: 65%; animation-duration: 11s; animation-delay: 5s; }
+.falling span:nth-child(8)  { left: 75%; animation-duration: 13s; animation-delay: 9s; font-size: 2rem; }
+.falling span:nth-child(9)  { left: 85%; animation-duration: 10s; animation-delay: 4s; }
+.falling span:nth-child(10) { left: 95%; animation-duration: 14s; animation-delay: 7s; }
+
+@keyframes fall {
+  0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10%  { opacity: 1; }
+  100% { transform: translateY(115vh) rotate(360deg); opacity: .8; }
+}
+
+/* ---------- Comic card ---------- */
+.card {
+  position: relative; z-index: 1;
+  max-width: 760px;
+  margin: 40px auto;
+  padding: 32px 24px 40px;
+  text-align: center;
+  background: var(--paper);
+  border: 5px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 10px 10px 0 var(--red);
+}
+
+.banner { font-size: 1.8rem; letter-spacing: 6px; animation: dangle 2.5s ease-in-out infinite; transform-origin: top center; }
+@keyframes dangle { 50% { transform: rotate(3deg) translateY(4px); } }
+
+h1, h2 { font-family: Impact, "Arial Black", sans-serif; text-transform: uppercase; letter-spacing: 1px; margin: 10px 0 0; }
+h1 { font-size: 2.6rem; color: var(--red); text-shadow: 3px 3px 0 var(--ink); }
+h2 { font-size: 1.8rem; color: var(--blue); margin-top: 28px; }
+.sub { margin: 8px 0 18px; font-size: 1.1rem; font-weight: 600; }
+.hint { margin-top: 28px; font-size: .9rem; opacity: .7; }
+
+/* ---------- Photo panels ---------- */
+.gallery { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin: 20px 0 10px; }
+.panel {
+  margin: 0; padding: 8px 8px 6px; width: 170px;
+  background: #fff;
+  border: 4px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--blue);
+  transition: transform .25s;
+}
+.tilt-left  { transform: rotate(-3deg); }
+.tilt-right { transform: rotate(3deg); }
+.panel:hover { transform: rotate(0) scale(1.08); }
+
+.frame {
+  position: relative; width: 100%; aspect-ratio: 1;
+  border: 3px solid var(--ink); overflow: hidden;
+  background: radial-gradient(var(--red) 25%, transparent 26%) 0 0 / 10px 10px, #ffe9e9;
+}
+.frame::before { content: "🕷️"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 3rem; }
+.frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+figcaption { margin-top: 6px; font-family: Impact, "Arial Black", sans-serif; font-size: .95rem; letter-spacing: .5px; color: var(--red); }
+
+/* ---------- Dates ---------- */
+.dates {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 18px; max-width: 480px; margin: 0 auto; padding: 24px 20px;
+}
+
+.date {
+  display: flex; align-items: center; justify-content: center;
+  height: 64px; position: relative;
+  font-family: Impact, "Arial Black", sans-serif; font-size: 1.4rem;
+  text-decoration: none; color: #fff;
+  background: var(--blue);
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: transform .18s ease-out;
+}
+/* little web thread hanging from each date */
+.date::before {
+  content: ""; position: absolute; left: 50%; bottom: 100%;
+  width: 2px; height: 14px; background: var(--ink);
+}
+.date::after { content: "🕷️"; position: absolute; top: -26px; left: calc(50% - 9px); font-size: .9rem; }
+
+/* dodging dates jump away on hover */
+.dodge { cursor: not-allowed; }
+.dodge:nth-child(1):hover  { transform: translate(-90px, 70px); }
+.dodge:nth-child(2):hover  { transform: translate(60px, -90px); }
+.dodge:nth-child(3):hover  { transform: translate(-70px, 90px); }
+.dodge:nth-child(4):hover  { transform: translate(80px, 80px); }
+.dodge:nth-child(5):hover  { transform: translate(-100px, -70px); }
+.dodge:nth-child(6):hover  { transform: translate(70px, 100px); }
+.dodge:nth-child(8):hover  { transform: translate(-80px, -90px); }
+.dodge:nth-child(9):hover  { transform: translate(90px, -80px); }
+.dodge:nth-child(10):hover { transform: translate(-60px, 90px); }
+.dodge:nth-child(11):hover { transform: translate(100px, -60px); }
+.dodge:nth-child(12):hover { transform: translate(-90px, -100px); }
+
+/* the chosen one */
+.yes {
+  background: var(--red); cursor: pointer; z-index: 2;
+  animation: pulse 1.3s ease-in-out infinite;
+}
+.yes::after { content: "🕸️"; }
+.yes:hover { transform: scale(1.15) rotate(-3deg); }
+@keyframes pulse {
+  0%, 100% { box-shadow: 4px 4px 0 var(--ink), 0 0 0 0 rgba(230, 36, 41, .7); }
+  50%      { box-shadow: 4px 4px 0 var(--ink), 0 0 0 16px rgba(230, 36, 41, 0); }
+}
+
+/* ---------- "Yes" popup (pure CSS using :target) ---------- */
+.overlay {
+  display: none; position: fixed; inset: 0; z-index: 10;
+  background: rgba(11, 24, 64, .8);
+  align-items: center; justify-content: center; padding: 20px;
+}
+.overlay:target { display: flex; }
+
+.popup {
+  max-width: 420px; padding: 28px; text-align: center;
+  background: var(--paper);
+  border: 5px solid var(--ink); border-radius: 12px;
+  box-shadow: 10px 10px 0 var(--red);
+  animation: pop .5s cubic-bezier(.2, 1.6, .4, 1);
+}
+.popup h2 { margin-top: 10px; }
+.burst {
+  display: inline-block; padding: 10px 30px;
+  font-family: Impact, "Arial Black", sans-serif; font-size: 2.6rem; color: var(--ink);
+  background: #ffd400; border: 4px solid var(--ink);
+  clip-path: polygon(50% 0, 62% 18%, 82% 8%, 82% 30%, 100% 38%, 86% 55%, 98% 75%, 76% 76%, 70% 100%, 50% 85%, 30% 100%, 24% 76%, 2% 75%, 14% 55%, 0 38%, 18% 30%, 18% 8%, 38% 18%);
+  padding: 34px 44px;
+  animation: dangle 1.5s ease-in-out infinite;
+}
+.popup-photo {
+  position: relative; width: 220px; aspect-ratio: 1; margin: 18px auto 0;
+  border: 4px solid var(--ink); box-shadow: 5px 5px 0 var(--blue);
+  overflow: hidden; transform: rotate(-3deg);
+  background: radial-gradient(var(--red) 25%, transparent 26%) 0 0 / 10px 10px, #ffe9e9;
+}
+.popup-photo::before { content: "🕷️❤️"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 2.4rem; }
+.popup-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.popup { max-height: 92vh; overflow-y: auto; }
+.close { display: inline-block; margin-top: 12px; color: var(--red); text-decoration: none; font-weight: 700; }
+@keyframes pop { from { transform: scale(.3); opacity: 0; } }
+
+@media (max-width: 480px) {
+  h1 { font-size: 2rem; }
+  .dates { gap: 14px; padding: 24px 12px; }
+  .date { height: 54px; font-size: 1.15rem; }
+}
